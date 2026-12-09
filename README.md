@@ -49,6 +49,7 @@ function App() {
 | **Avatar** | Аватар с группой и индикатором статуса |
 | **Badge** | Бейджи и теги |
 | **Button** | Кнопки: primary, secondary, ghost, outline |
+| **Checkbox** | Нативный чекбокс с анимированным индикатором |
 | **ContentCard** | Карточки V4: article/news и compact component row |
 | **ColorPicker** | Выбор цвета |
 | **ConfirmModal** | Модальное окно подтверждения |
@@ -74,6 +75,14 @@ function App() {
 | **Tooltip** | Всплывающая подсказка |
 | **Typography** | Heading 1–5, body, caption и overline из шкалы V4 |
 | **ViewToggle** | Переключатель вида |
+
+Для вкладок заподлицо с панелью используйте `<TabList className="ps-tabs-flush">`.
+Высоту ряда задаёт `--ps-tabs-control-height`. Для встроенного списка можно переопределить
+`--ps-tabs-track-background`, а для равномерного распределения вкладок задать `--ps-tabs-item-flex: 1 1 0`.
+
+Импортируйте `Checkbox` из `@pulsesync/uikit/inputs` и связывайте его с подписью через
+`label` или `aria-labelledby`. Размеры рамки и заполнения задают `--ps-checkbox-size` и
+`--ps-checkbox-fill-size`.
 
 ## Дизайн-токены
 

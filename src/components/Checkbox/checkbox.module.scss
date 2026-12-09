@@ -1,0 +1,61 @@
+.checkbox {
+    --checkbox-foreground: var(--ps-text-primary, var(--text-primary, #fff));
+
+    appearance: none;
+    box-sizing: border-box;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--ps-checkbox-size, 18px);
+    block-size: var(--ps-checkbox-size, 18px);
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 2px solid var(--ps-checkbox-border-color, var(--ps-text-muted, var(--text-muted, #555)));
+    border-radius: var(--ps-checkbox-radius, 4px);
+    cursor: pointer;
+
+    &::before {
+        content: '';
+        inline-size: var(--ps-checkbox-fill-size, 8px);
+        block-size: var(--ps-checkbox-fill-size, 8px);
+        background: var(--checkbox-foreground);
+        border-radius: var(--ps-checkbox-fill-radius, 2px);
+        transform: scale(0);
+
+        @media (forced-colors: active) {
+            background: CanvasText;
+            forced-color-adjust: none;
+        }
+    }
+
+    &:is(:checked, .checked) {
+        border-color: var(--checkbox-foreground);
+
+        &::before {
+            transform: scale(1);
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--checkbox-foreground);
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: border-color 150ms ease;
+
+        &::before {
+            transition: transform 150ms ease;
+        }
+    }
+}
+
+.indicator {
+    pointer-events: none;
+}

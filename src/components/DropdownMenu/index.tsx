@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useLayoutEffect, useCallback, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import clsx from 'clsx'
+import { CheckboxIndicator } from '../Checkbox'
 import styles from './dropdownMenu.module.scss'
 
 /* ── Types ── */
@@ -100,6 +101,18 @@ function ArrowBack() {
     )
 }
 
+function SelectionIndicator({ item }: { item: DropdownMenuItem }) {
+    if (item.radio) {
+        return (
+            <span className={clsx(styles.radio, item.checked && styles.radioChecked)} aria-hidden="true">
+                <span className={styles.radioDot} />
+            </span>
+        )
+    }
+
+    return item.toggle ? <CheckboxIndicator checked={item.checked} /> : null
+}
+
 /* ═══════════════════════════════════════════════
  *  HOVER MODE — fly-out submenus
  * ═══════════════════════════════════════════════ */
@@ -178,15 +191,6 @@ function HoverMenuItem({
         return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current) }
     }, [])
 
-    const selectorEl = (item.toggle || item.radio) && (
-        <span className={clsx(
-            item.radio ? styles.radio : styles.toggle,
-            item.checked && (item.radio ? styles.radioChecked : styles.toggleChecked),
-        )}>
-            <span className={item.radio ? styles.radioDot : styles.toggleDot} />
-        </span>
-    )
-
     const chevronEl = hasChildren && (
         <span className={clsx(
             styles.itemChevron,
@@ -216,7 +220,7 @@ function HoverMenuItem({
                 {item.icon && <span className={styles.itemIcon}>{item.icon}</span>}
                 <span className={styles.itemLabel}>{item.label}</span>
 
-                {selectorEl}
+                <SelectionIndicator item={item} />
 
                 {/* Right-direction: chevron on the right */}
                 {!isLeft && chevronEl}
@@ -402,14 +406,7 @@ function DrillPanel({
                         {item.icon && <span className={styles.itemIcon}>{item.icon}</span>}
                         <span className={styles.itemLabel}>{item.label}</span>
 
-                        {(item.toggle || item.radio) && (
-                            <span className={clsx(
-                                item.radio ? styles.radio : styles.toggle,
-                                item.checked && (item.radio ? styles.radioChecked : styles.toggleChecked),
-                            )}>
-                                <span className={item.radio ? styles.radioDot : styles.toggleDot} />
-                            </span>
-                        )}
+                        <SelectionIndicator item={item} />
 
                         {item.children && item.children.length > 0 && (
                             <span className={styles.drillChevron}>

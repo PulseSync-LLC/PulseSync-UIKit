@@ -1,6 +1,6 @@
 {
   "name": "@pulsesync/uikit",
-  "version": "2.1.5",
+  "version": "2.2.0",
   "description": "PulseSync UI Kit — shared component library for PulseSync apps",
   "type": "module",
   "main": "./dist/index.cjs",

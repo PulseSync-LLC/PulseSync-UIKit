@@ -20,8 +20,14 @@
     left: 0;
     background: var(--ps-surface-tertiary, var(--surface-tertiary, #252834));
     border-radius: 8px;
-    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
     z-index: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .tabIndicatorAnimated {
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 }
 
 .tab {
@@ -50,7 +56,47 @@
 
 .tabDisabled {
     opacity: 0.4;
-    cursor: not-allowed;
+    cursor: default;
+}
+
+.tabList:global(.ps-tabs-flush) {
+    max-inline-size: 100%;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--ps-tabs-track-background, var(--ps-surface-tertiary, #1a1a1a));
+    border-radius: var(--ps-radius-sm, 8px);
+}
+
+:where(.tabList:global(.ps-tabs-flush)) .tabIndicator {
+    inset-block: 0;
+    background: color-mix(in srgb, var(--ps-text-primary, #fff) 14%, transparent);
+    border-radius: var(--ps-radius-sm, 8px);
+}
+
+:where(.tabList:global(.ps-tabs-flush)) .tab {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: var(--ps-tabs-item-flex, none);
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: max-content;
+    min-block-size: var(--ps-tabs-control-height, 43px);
+    padding: 0 18px;
+    border-radius: var(--ps-radius-sm, 8px);
+
+    &:focus-visible {
+        outline: 2px solid var(--ps-focus-ring, rgb(255 255 255 / 0.3));
+        outline-offset: -2px;
+    }
+
+    > :is(img, svg) {
+        flex: none;
+        inline-size: 18px;
+        block-size: 18px;
+        object-fit: contain;
+    }
 }
 
 .tabPanel {

@@ -82,6 +82,8 @@
     --ps-radius-md: 10px;
     --ps-radius-lg: 12px;
     --ps-radius-xl: 16px;
+
+    --ps-tabs-control-height: 43px;
 }
 
 [data-theme='dark'] {

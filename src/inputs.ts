@@ -1,3 +1,6 @@
+export { Checkbox } from './components/Checkbox'
+export type { CheckboxProps } from './components/Checkbox'
+
 export { ColorPicker } from './components/ColorPicker'
 export type { ColorPickerProps } from './components/ColorPicker'
 
