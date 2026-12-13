@@ -8,7 +8,7 @@
 npm install @pulsesync/uikit
 ```
 
-**Peer-зависимости:** `react`, `react-dom`, `framer-motion` (опционально).
+Библиотека объявляет `react`, `react-dom`, `framer-motion`, `react-is` и `recharts` как peer-зависимости.
 
 ## Использование
 
@@ -55,6 +55,7 @@ function App() {
 | **ConfirmModal** | Модальное окно подтверждения |
 | **Breadcrumbs** | Хлебные крошки |
 | **DropdownMenu** | Вложенное выпадающее меню |
+| **DropdownSelect** | Выбор одного значения из списка с описаниями, недоступными вариантами и навигацией с клавиатуры |
 | **FilePicker** | Выбор файлов |
 | **FilterButton** | Кнопка фильтра |
 | **IconButton** | Кнопка-иконка |
@@ -83,6 +84,12 @@ function App() {
 Импортируйте `Checkbox` из `@pulsesync/uikit/inputs` и связывайте его с подписью через
 `label` или `aria-labelledby`. Размеры рамки и заполнения задают `--ps-checkbox-size` и
 `--ps-checkbox-fill-size`.
+
+Для выбора одного значения используйте `DropdownSelect` из `@pulsesync/uikit/inputs`.
+Передайте `value`, `onChange`, доступное имя через `aria-label` или `aria-labelledby`
+и массив `options` с уникальными значениями `value`, подписями `label` и необязательными
+`description` и `disabled`. Стрелки перемещают фокус, Enter или пробел подтверждают выбор,
+а Escape закрывает список без изменений.
 
 ## Дизайн-токены
 

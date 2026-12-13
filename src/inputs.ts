@@ -4,6 +4,9 @@ export type { CheckboxProps } from './components/Checkbox'
 export { ColorPicker } from './components/ColorPicker'
 export type { ColorPickerProps } from './components/ColorPicker'
 
+export { DropdownSelect } from './components/DropdownSelect'
+export type { DropdownSelectOption, DropdownSelectProps } from './components/DropdownSelect'
+
 export { FilePicker } from './components/FilePicker'
 export type { FilePickerProps } from './components/FilePicker'
 
