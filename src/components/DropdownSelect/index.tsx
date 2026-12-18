@@ -7,6 +7,7 @@ import styles from './dropdownSelect.module.scss'
 export type DropdownSelectOption<T extends string | number = string | number> = {
     value: T
     label: string
+    icon?: React.ReactNode
     description?: string
     disabled?: boolean
 }
@@ -19,14 +20,22 @@ export type DropdownSelectProps<T extends string | number = string | number> = P
     value?: T | null
     onChange: (value: T) => void
     placeholder?: string
+    placeholderIcon?: React.ReactNode
 }
 
-function OptionText({ label, description }: { label?: string; description?: string }) {
+function OptionContent({ icon, label, description }: { icon?: React.ReactNode; label?: string; description?: string }) {
     return (
-        <span className={styles.copy}>
-            <span>{label}</span>
-            {description && <span className={styles.description}>{description}</span>}
-        </span>
+        <>
+            {icon && (
+                <span className={styles.icon} aria-hidden="true">
+                    {icon}
+                </span>
+            )}
+            <span className={styles.copy}>
+                <span>{label}</span>
+                {description && <span className={styles.description}>{description}</span>}
+            </span>
+        </>
     )
 }
 
@@ -35,6 +44,7 @@ export function DropdownSelect<T extends string | number>({
     value,
     onChange,
     placeholder,
+    placeholderIcon,
     disabled,
     className,
     ...attributes
@@ -138,7 +148,11 @@ export function DropdownSelect<T extends string | number>({
                     else setActiveValue(active.value)
                 }}
             >
-                <OptionText label={selected?.label ?? placeholder} description={selected?.description} />
+                <OptionContent
+                    icon={selected ? selected.icon : placeholderIcon}
+                    label={selected?.label ?? placeholder}
+                    description={selected?.description}
+                />
                 <svg className={styles.chevron} width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                     <path d="m4.5 7 4.5 4.5L13.5 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -170,7 +184,7 @@ export function DropdownSelect<T extends string | number>({
                                 }}
                                 onClick={() => choose(option)}
                             >
-                                <OptionText label={option.label} description={option.description} />
+                                <OptionContent icon={option.icon} label={option.label} description={option.description} />
                                 {option === selected && (
                                     <svg className={styles.check} width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                                         <path d="m5 9 2.6 2.6L13 6.4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
