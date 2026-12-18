@@ -1,6 +1,7 @@
 {
   "name": "@pulsesync/uikit",
   "version": "2.4.0",
+  "packageManager": "yarn@1.22.22",
   "description": "PulseSync UI Kit — shared component library for PulseSync apps",
   "type": "module",
   "main": "./dist/index.cjs",
