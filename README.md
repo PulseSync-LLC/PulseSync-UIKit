@@ -101,6 +101,21 @@ function App() {
 Размеры desktop shell и типографика V4 также доступны через `--ps-shell-*`,
 `--ps-font-size-*`, `--ps-line-height-*` и `--ps-font-weight-*`.
 
+## Разработка
+
+Для сборки нужны Node.js 24 и Yarn Classic 1.22.22. Версия Yarn закреплена в `package.json`.
+
+```bash
+corepack enable
+yarn install --frozen-lockfile
+yarn build
+```
+
+Эти же команды выполняются в каждом PR. Сборка включает `tsc --noEmit` и Vite.
+При изменении зависимостей обновите `yarn.lock` через `yarn install` и включите его в тот же PR.
+
+[Подготовка релиза и настройка npm Trusted Publishing](./RELEASING.md)
+
 ## Лицензия
 
 MIT
